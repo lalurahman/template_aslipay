@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keranjang - ASLIPay</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="cart-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <a href="shop.html" class="me-3 text-white text-decoration-none">
+                        <i class="bi bi-arrow-left fs-4"></i>
+                    </a>
+                    <h5 class="fw-bold mb-0">🛒 Keranjang Belanja</h5>
+                </div>
+                <span class="badge rounded-pill">3 items</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Select All Section -->
+    <div class="container">
+        <div class="select-all-section">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <input type="checkbox" class="select-all-checkbox" id="selectAll" checked>
+                    <label for="selectAll" class="fw-semibold mb-0">Pilih Semua</label>
+                </div>
+                <button class="btn btn-link text-danger p-0" onclick="clearCart()">
+                    <i class="bi bi-trash me-1"></i>Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="container">
+        <!-- Toko Makmur -->
+        <div class="store-header">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-shop me-2 text-primary"></i>
+                <h6 class="fw-bold mb-0">🏪 Toko Makmur</h6>
+                <span class="badge bg-success ms-auto">Terpercaya</span>
+            </div>
+        </div>
+
+        <div class="cart-item">
+            <div class="d-flex align-items-start">
+                <input type="checkbox" class="me-3 mt-3" checked>
+                <div class="cart-item-image">
+                    <i class="bi bi-phone"></i>
+                </div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">iPhone 14 Pro Max</div>
+                    <div class="cart-item-store">256GB, Space Black</div>
+                    <div class="cart-item-price">IDR 18,999,000</div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(1)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1" max="10" id="qty1">
+                            <button class="quantity-btn" onclick="increaseQuantity(1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeItem(1)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-item">
+            <div class="d-flex align-items-start">
+                <input type="checkbox" class="me-3 mt-3" checked>
+                <div class="cart-item-image">
+                    <i class="bi bi-headphones"></i>
+                </div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">AirPods Pro</div>
+                    <div class="cart-item-store">2nd Generation, White</div>
+                    <div class="cart-item-price">IDR 3,299,000</div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(2)">-</button>
+                            <input type="number" class="quantity-input" value="2" min="1" max="10" id="qty2">
+                            <button class="quantity-btn" onclick="increaseQuantity(2)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeItem(2)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Style Fashion -->
+        <div class="store-header">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-shop me-2 text-primary"></i>
+                <h6 class="fw-bold mb-0">👗 Style Fashion</h6>
+                <span class="badge bg-info ms-auto">Fashion</span>
+            </div>
+        </div>
+
+        <div class="cart-item">
+            <div class="d-flex align-items-start">
+                <input type="checkbox" class="me-3 mt-3" checked>
+                <div class="cart-item-image">
+                    <i class="bi bi-bag"></i>
+                </div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">Tas Kulit Premium</div>
+                    <div class="cart-item-store">Warna Coklat, Ukuran L</div>
+                    <div class="cart-item-price">IDR 299,000</div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(3)">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1" max="10" id="qty3">
+                            <button class="quantity-btn" onclick="increaseQuantity(3)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeItem(3)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Section -->
+    <div class="container">
+        <div class="promo-section">
+            <h6 class="fw-bold mb-3">🎯 Kode Promo & Diskon</h6>
+            <div class="d-flex gap-2">
+                <input type="text" class="promo-input flex-grow-1" placeholder="Masukkan kode promo (coba: DISKON10)" id="promoCode">
+                <button class="apply-promo-btn" onclick="applyPromo()">
+                    <i class="bi bi-check-circle me-1"></i>Gunakan
+                </button>
+            </div>
+            <small class="text-muted mt-2 d-block">💡 Tip: Gunakan kode "DISKON10" untuk diskon 10%</small>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="container">
+        <div class="cart-summary">
+            <h6 class="fw-bold mb-3">💰 Ringkasan Belanja</h6>
+            <div class="summary-row">
+                <span>📦 Subtotal (4 barang)</span>
+                <span id="subtotal">IDR 25,897,000</span>
+            </div>
+            <div class="summary-row">
+                <span>🚚 Ongkos Kirim</span>
+                <span id="shipping">IDR 15,000</span>
+            </div>
+            <div class="summary-row">
+                <span>🎁 Diskon Promo</span>
+                <span class="text-success" id="discount">-IDR 0</span>
+            </div>
+            <div class="summary-row">
+                <span>⭐ Cashback Points</span>
+                <span class="text-warning" id="cashback">+258 pts</span>
+            </div>
+            <div class="summary-row total">
+                <span>💳 Total Pembayaran</span>
+                <span class="text-primary" id="total">IDR 25,912,000</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">
+                <i class="bi bi-credit-card me-2"></i>💸 Bayar Sekarang
+            </button>
+            <div class="text-center mt-3">
+                <small class="text-muted">🔒 Pembayaran aman & terpercaya</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty Cart State (Hidden by default) -->
+    <div class="container d-none" id="emptyCartState">
+        <div class="empty-cart">
+            <i class="bi bi-cart-x"></i>
+            <h5>🛒 Keranjang Masih Kosong</h5>
+            <p>Yuk mulai belanja dan temukan produk-produk menarik! 🎉</p>
+            <button class="continue-shopping-btn" onclick="goToShop()">
+                <i class="bi bi-shop me-2"></i>🛍️ Mulai Belanja Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Navbar Bawah -->
+    <div class="mobile-navbar">
+        <a href="index.html"><i class="bi bi-house-door"></i>Home</a>
+        <a href="history.html"><i class="bi bi-clock-history"></i>History</a>
+        <a href="shop.html"><i class="bi bi-shop"></i>Shop</a>
+        <a href="cart.html" class="active">
+            <div class="position-relative">
+                <i class="bi bi-cart"></i>
+                <span class="cart-badge">3</span>
+            </div>
+            Cart
+        </a>
+        <a href="profile.html"><i class="bi bi-person-circle"></i>Profile</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let cartItems = [
+            { id: 1, name: "iPhone 14 Pro Max", price: 18999000, quantity: 1, selected: true },
+            { id: 2, name: "AirPods Pro", price: 3299000, quantity: 2, selected: true },
+            { id: 3, name: "Tas Kulit Premium", price: 299000, quantity: 1, selected: true }
+        ];
+
+        function updateCartSummary() {
+            let subtotal = 0;
+            let totalItems = 0;
+
+            cartItems.forEach(item => {
+                if (item.selected) {
+                    subtotal += item.price * item.quantity;
+                    totalItems += item.quantity;
+                }
+            });
+
+            const shipping = subtotal > 0 ? 15000 : 0;
+            const discount = 0; // Will be updated when promo is applied
+            const total = subtotal + shipping - discount;
+
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('shipping').textContent = formatCurrency(shipping);
+            document.getElementById('total').textContent = formatCurrency(total);
+
+            // Update badge
+            document.querySelector('.cart-badge').textContent = cartItems.length;
+            document.querySelector('.badge').textContent = `${cartItems.length} items`;
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount).replace('IDR', 'IDR ');
+        }
+
+        function increaseQuantity(itemId) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item && item.quantity < 10) {
+                item.quantity++;
+                document.getElementById(`qty${itemId}`).value = item.quantity;
+                updateCartSummary();
+            }
+        }
+
+        function decreaseQuantity(itemId) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item && item.quantity > 1) {
+                item.quantity--;
+                document.getElementById(`qty${itemId}`).value = item.quantity;
+                updateCartSummary();
+            }
+        }
+
+        function removeItem(itemId) {
+            if (confirm('Apakah Anda yakin ingin menghapus item ini dari keranjang?')) {
+                cartItems = cartItems.filter(item => item.id !== itemId);
+                location.reload(); // Reload to update UI
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua item dari keranjang?')) {
+                cartItems = [];
+                showEmptyCart();
+            }
+        }
+
+        function showEmptyCart() {
+            document.querySelector('.container').style.display = 'none';
+            document.getElementById('emptyCartState').classList.remove('d-none');
+        }
+
+        function applyPromo() {
+            const promoCode = document.getElementById('promoCode').value.trim();
+            if (promoCode) {
+                // Simulate promo validation
+                if (promoCode.toUpperCase() === 'DISKON10') {
+                    alert('Kode promo berhasil diterapkan! Diskon 10%');
+                    // Update discount in summary
+                } else {
+                    alert('Kode promo tidak valid');
+                }
+            }
+        }
+
+        function proceedToCheckout() {
+            const selectedItems = cartItems.filter(item => item.selected);
+            if (selectedItems.length === 0) {
+                alert('Pilih setidaknya satu item untuk melanjutkan pembayaran');
+                return;
+            }
+            alert('Mengarahkan ke halaman pembayaran...');
+            // Redirect to checkout page
+            // window.location.href = 'checkout.html';
+        }
+
+        function goToShop() {
+            window.location.href = 'shop.html';
+        }
+
+        // Select all functionality
+        document.getElementById('selectAll').addEventListener('change', function () {
+            const checkboxes = document.querySelectorAll('.cart-item input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+
+            cartItems.forEach(item => {
+                item.selected = this.checked;
+            });
+
+            updateCartSummary();
+        });
+
+        // Individual item selection
+        document.querySelectorAll('.cart-item input[type="checkbox"]').forEach((checkbox, index) => {
+            checkbox.addEventListener('change', function () {
+                cartItems[index].selected = this.checked;
+                updateCartSummary();
+
+                // Update select all checkbox
+                const allSelected = cartItems.every(item => item.selected);
+                document.getElementById('selectAll').checked = allSelected;
+            });
+        });
+
+        // Initialize
+        updateCartSummary();
+    </script>
+</body>
+
+</html>

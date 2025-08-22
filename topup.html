@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Isi Saldo - ASLIPAY</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="topup-body">
+    <!-- Header -->
+    <div class="cart-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-link text-white p-0 me-3" onclick="history.back()">
+                        <i class="bi bi-arrow-left fs-4"></i>
+                    </button>
+                    <h5 class="fw-bold mb-0">💰 Isi Saldo ASLIPAY</h5>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-link text-white p-0" data-bs-toggle="modal" data-bs-target="#helpModal">
+                        <i class="bi bi-question-circle fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Current Balance Card -->
+        <div class="balance-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-wallet2 me-2 text-white fs-5"></i>
+                        <h6 class="fw-bold mb-0 text-white">Saldo Saat Ini</h6>
+                    </div>
+                    <div class="balance-amount">
+                        <span class="fw-bold fs-3 text-white">Rp 895.500</span>
+                    </div>
+                </div>
+                <div class="balance-badge">
+                    <span class="badge bg-white text-primary px-3 py-2">
+                        <i class="bi bi-star-fill me-1"></i>Premium
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Amount Selection -->
+        <div class="topup-section">
+            <h6 class="section-title">
+                <i class="bi bi-cash-coin me-2"></i>
+                Pilih Nominal Top Up
+            </h6>
+            <div class="row g-3">
+                <div class="col-6">
+                    <button class="amount-btn" data-amount="50000">
+                        <div class="amount-icon">💳</div>
+                        <div class="amount-text">Rp 50.000</div>
+                        <small>Populer</small>
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="amount-btn" data-amount="100000">
+                        <div class="amount-icon">💰</div>
+                        <div class="amount-text">Rp 100.000</div>
+                        <small>Rekomendasi</small>
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="amount-btn" data-amount="200000">
+                        <div class="amount-icon">💸</div>
+                        <div class="amount-text">Rp 200.000</div>
+                        <small>Hemat</small>
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="amount-btn" data-amount="500000">
+                        <div class="amount-icon">🎯</div>
+                        <div class="amount-text">Rp 500.000</div>
+                        <small>Bonus 1%</small>
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="amount-btn" data-amount="1000000">
+                        <div class="amount-icon">🚀</div>
+                        <div class="amount-text">Rp 1.000.000</div>
+                        <small>Bonus 2%</small>
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="amount-btn custom-amount" data-bs-toggle="modal" data-bs-target="#customAmountModal">
+                        <div class="amount-icon">➕</div>
+                        <div class="amount-text">Nominal Lain</div>
+                        <small>Custom</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Amount Display -->
+        <div class="selected-amount" id="selectedAmountSection" style="display: none;">
+            <div class="selected-amount-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <span class="fw-semibold text-success">Nominal Terpilih</span>
+                        </div>
+                        <span class="fw-bold fs-5 text-primary" id="selectedAmountDisplay">Rp 0</span>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm" onclick="clearSelection()">
+                        <i class="bi bi-pencil me-1"></i>Ubah
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-section">
+            <h6 class="section-title">
+                <i class="bi bi-credit-card-2-front me-2"></i>
+                Pilih Metode Pembayaran
+            </h6>
+
+            <!-- Bank Transfer -->
+            <div class="payment-category">
+                <div class="category-title">
+                    <i class="bi bi-bank2 text-primary me-2"></i>
+                    Transfer Bank
+                    <span class="badge bg-success ms-auto">Instant</span>
+                </div>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="bca">
+                        <div class="method-icon">🏦</div>
+                        <div class="method-info">
+                            <h6>Bank BCA</h6>
+                            <small class="text-muted">Transfer via ATM/Mobile Banking</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </div>
+                    <div class="payment-method" data-method="mandiri">
+                        <div class="method-icon">🏧</div>
+                        <div class="method-info">
+                            <h6>Bank Mandiri</h6>
+                            <small class="text-muted">Transfer via Livin'/ATM</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </div>
+                    <div class="payment-method" data-method="bri">
+                        <div class="method-icon">🏛️</div>
+                        <div class="method-info">
+                            <h6>Bank BRI</h6>
+                            <small class="text-muted">Transfer via BRImo/ATM</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E-Wallet -->
+            <div class="payment-category">
+                <div class="category-title">
+                    <i class="bi bi-phone text-success me-2"></i>
+                    E-Wallet
+                    <span class="badge bg-warning ms-auto">Promo</span>
+                </div>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="gopay">
+                        <div class="method-icon">📱</div>
+                        <div class="method-info">
+                            <h6>GoPay</h6>
+                            <small class="text-muted">Cashback 2%</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </div>
+                    <div class="payment-method" data-method="ovo">
+                        <div class="method-icon">💜</div>
+                        <div class="method-info">
+                            <h6>OVO</h6>
+                            <small class="text-muted">Instant transfer</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </div>
+                    <div class="payment-method" data-method="dana">
+                        <div class="method-icon">💙</div>
+                        <div class="method-info">
+                            <h6>DANA</h6>
+                            <small class="text-muted">24 jam tersedia</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="continue-section">
+            <button class="btn-continue" id="continueBtn" disabled>
+                <i class="bi bi-arrow-right-circle me-2"></i>
+                Lanjutkan Pembayaran
+            </button>
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Transaksi aman & terlindungi
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Amount Modal -->
+    <div class="modal fade" id="customAmountModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Masukkan Nominal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="custom-amount-form">
+                        <label class="form-label">Nominal (Rp)</label>
+                        <input type="number" class="form-control custom-amount-input" id="customAmountInput" placeholder="Masukkan nominal..." min="10000" max="10000000">
+                        <div class="form-text">Minimal Rp 10.000 - Maksimal Rp 10.000.000</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="confirmCustomAmount">Konfirmasi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bantuan Top Up</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-content">
+                        <div class="help-item">
+                            <h6><i class="bi bi-clock me-2"></i>Berapa lama proses top up?</h6>
+                            <p>Top up via transfer bank dan e-wallet biasanya diproses dalam 1-3 menit.</p>
+                        </div>
+                        <div class="help-item">
+                            <h6><i class="bi bi-shield-check me-2"></i>Apakah top up aman?</h6>
+                            <p>Ya, semua transaksi dilindungi dengan enkripsi SSL dan sistem keamanan berlapis.</p>
+                        </div>
+                        <div class="help-item">
+                            <h6><i class="bi bi-currency-dollar me-2"></i>Ada biaya admin?</h6>
+                            <p>Tidak ada biaya admin untuk top up dengan nominal minimal Rp 50.000.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Mengerti</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let selectedAmount = 0;
+        let selectedMethod = null;
+
+        // Amount selection
+        document.querySelectorAll('.amount-btn:not(.custom-amount)').forEach(btn => {
+            btn.addEventListener('click', function () {
+                selectedAmount = parseInt(this.dataset.amount);
+                updateSelectedAmount();
+                highlightSelectedAmount(this);
+                checkContinueButton();
+            });
+        });
+
+        // Custom amount
+        document.getElementById('confirmCustomAmount').addEventListener('click', function () {
+            const customAmount = parseInt(document.getElementById('customAmountInput').value);
+            if (customAmount >= 10000 && customAmount <= 10000000) {
+                selectedAmount = customAmount;
+                updateSelectedAmount();
+                highlightCustomAmount();
+                checkContinueButton();
+                bootstrap.Modal.getInstance(document.getElementById('customAmountModal')).hide();
+            } else {
+                alert('Nominal harus antara Rp 10.000 - Rp 10.000.000');
+            }
+        });
+
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function () {
+                selectedMethod = this.dataset.method;
+                highlightSelectedMethod(this);
+                checkContinueButton();
+            });
+        });
+
+        // Continue button
+        document.getElementById('continueBtn').addEventListener('click', function () {
+            if (selectedAmount > 0 && selectedMethod) {
+                // Simulate payment process
+                this.disabled = true;
+                this.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Memproses...';
+
+                setTimeout(() => {
+                    alert(`🎉 Top up berhasil!\nNominal: Rp ${selectedAmount.toLocaleString('id-ID')}\nMetode: ${getMethodName(selectedMethod)}`);
+                    // Redirect to success page or update balance
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        });
+
+        function updateSelectedAmount() {
+            document.getElementById('selectedAmountDisplay').textContent = `Rp ${selectedAmount.toLocaleString('id-ID')}`;
+            document.getElementById('selectedAmountSection').style.display = 'block';
+        }
+
+        function highlightSelectedAmount(selectedBtn) {
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            selectedBtn.classList.add('selected');
+        }
+
+        function highlightCustomAmount() {
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector('.custom-amount').classList.add('selected');
+        }
+
+        function highlightSelectedMethod(selectedMethod) {
+            document.querySelectorAll('.payment-method').forEach(method => method.classList.remove('selected'));
+            selectedMethod.classList.add('selected');
+        }
+
+        function clearSelection() {
+            selectedAmount = 0;
+            document.getElementById('selectedAmountSection').style.display = 'none';
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            checkContinueButton();
+        }
+
+        function checkContinueButton() {
+            const continueBtn = document.getElementById('continueBtn');
+            if (selectedAmount > 0 && selectedMethod) {
+                continueBtn.disabled = false;
+                continueBtn.classList.add('active');
+            } else {
+                continueBtn.disabled = true;
+                continueBtn.classList.remove('active');
+            }
+        }
+
+        function getMethodName(method) {
+            const methodNames = {
+                'bca': 'Bank BCA',
+                'mandiri': 'Bank Mandiri',
+                'bri': 'Bank BRI',
+                'gopay': 'GoPay',
+                'ovo': 'OVO',
+                'dana': 'DANA'
+            };
+            return methodNames[method] || method;
+        }
+
+        // Format number input
+        document.getElementById('customAmountInput').addEventListener('input', function () {
+            let value = this.value.replace(/\D/g, '');
+            this.value = value;
+        });
+    </script>
+</body>
+
+</html>
